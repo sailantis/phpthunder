@@ -59,6 +59,24 @@ Useful commands:
 
 **When to change:** Rarely. Leave this at `true` unless you're seeing unwanted suggestion popups.
 
+### Inlay hints
+
+Closing-brace hints annotate the `}` of a long block with the construct that opened it. They require a Pro license; the parameter-name and return-type hints are free.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `phpThunder.inlayHints.closingBraces.enabled` | `true` | Show the hint at all. |
+| `phpThunder.inlayHints.closingBraces.minLines` | `25` | Minimum block height before the hint appears. `0` or `1` behaves like `1`, so every braced block qualifies. |
+| `phpThunder.inlayHints.closingBraces.maxLength` | `25` | Maximum label length (including any `// ` prefix) before truncation on a word boundary. `0` disables truncation. |
+| `phpThunder.inlayHints.closingBraces.commentStyle` | `false` | Prefix the label with `// ` so it reads like a trailing comment. |
+
+**When to change:** Lower `minLines` if you work in long, deeply nested methods and want the annotations on shorter blocks too. Raise it if the hints feel noisy.
+
+```json
+"phpThunder.inlayHints.closingBraces.minLines": 10,
+"phpThunder.inlayHints.closingBraces.commentStyle": true
+```
+
 ---
 
 ## Formatting

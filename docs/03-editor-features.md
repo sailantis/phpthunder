@@ -59,6 +59,43 @@ When a short class name cannot be resolved, PhpThunder offers to add the missing
 
 > **Tip:** Bind `PhpThunder: Organize Imports` to a keybinding for a one-shot sort-and-prune of the current file's imports.
 
+### Inlay hints
+
+PhpThunder renders three kinds of inline annotations that never touch the file on disk:
+
+| Hint | Where it appears | Example |
+| ---- | ---------------- | ------- |
+| Parameter names | Before each positional call argument | `greet(name: "Ada")` |
+| Return types | After an untyped function or method signature | `public function greet()`&nbsp;&nbsp;`: void` |
+| Closing braces (Pro) | After the `}` of a long block | `}`&nbsp;&nbsp;`function greet` |
+
+Closing-brace hints name the construct that opened the block, so a reader deep inside a long function can tell what they are looking at without scrolling up:
+
+```php
+final class OrderService
+{
+	public function handle(Order $order): void
+	{
+		foreach ($order->lines() as $line)
+		{
+			$this->apply($line);
+		} // foreach ($order->lines() as $line)
+	} // function handle
+} // class OrderService
+```
+
+The label always describes the *opening* construct — `function name`, `class Name`, `interface Name`, `trait Name`, `enum Name`, `namespace Foo\Bar`, `if (...)`, `elseif (...)`, `else`, `for (...)`, `foreach (...)`, `while (...)`, `switch (...)`, `catch (...)`, and `match (...)`.
+
+To keep the hints quiet, PhpThunder only emits them when the closing brace is the last token on its line and the block spans at least `phpThunder.inlayHints.closingBraces.minLines` lines (25 by default). That suppresses the common noise cases automatically:
+
+- `} else {`, `} catch (E $e) {`, `} finally {` — the brace is followed by a keyword.
+- `},` inside an array literal.
+- `do { … } while (…)` — the brace is followed by `while`.
+- Empty and one-line bodies.
+- Alternative syntax (`if (…): … endif;`), which has no closing brace at all.
+
+See [Project configuration](./07-project-configuration.md#inlay-hints) for the settings.
+
 ## Diagnostics and quick fixes
 
 PhpThunder publishes diagnostics for:
