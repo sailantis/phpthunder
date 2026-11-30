@@ -48,6 +48,12 @@ A match on a literal-valued subject such as `match($s)` with `$s` a `string` is 
 | `NewOnBuiltinType`  | `new` used on a builtin type (`new int`, `new float`) |
 | `ReservedClassName` | Class name is a reserved word (case-insensitive)      |
 
+`ReservedClassName` follows PHP's own rule and only reports words PHP actually
+rejects with _"Cannot use X as class name as it is reserved"_. The words PHP
+merely **soft**-reserves — `enum`, `resource` and `numeric` — are legal names
+and are not reported; the manual only discourages them because a future version
+may take them.
+
 ## Undefined / unused variables
 
 | Name                   | Meaning                                   |

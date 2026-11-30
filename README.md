@@ -10,6 +10,8 @@
 
 Context-aware completion, PHPDoc-aware hover, go-to-definition, find references, and import assistance. PhpThunder understands templates, array shapes, callable signatures, conditional return types, magic methods, fluent APIs, and type aliases — and inlay hints show inferred parameter names and return types inline.
 
+Pro also adds closing-brace hints that label long blocks by their opening construct.
+
 ![Hover](docs/assets/screenshots/v2/hover.png)
 
 → [Editor features](docs/03-editor-features.md)
@@ -88,6 +90,7 @@ PhpThunder's free tier is a complete PHP development workflow: code intelligence
 | Rename Symbol                    |      | ✓                       |
 | Accessor generation              |      | ✓                       |
 | Implement Missing Methods        |      | ✓                       |
+| Closing-brace hints              |      | ✓                       |
 | Profiling (CLI & web)            |      | ✓                       |
 
 Pro includes a 30-day trial that starts automatically on first install. See [Free vs Pro](docs/08-free-vs-pro.md) for the full breakdown and status bar states.

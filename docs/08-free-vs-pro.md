@@ -32,6 +32,7 @@ These workflows unlock with Pro access or an active trial:
 | **Implement Missing Methods**       | Generates stubs for all abstract and interface methods a class is required to implement.                                                          |
 | **New PHP Element**                 | Creates a class, interface, or trait from the Explorer context menu, with a PSR-4-aware namespace and a live file preview.                        |
 | **Pro code fixes (CF diagnostics)** | A set of extra quick fixes beyond the free tier that fix code-quality patterns automatically.                                                     |
+| **Closing-brace hints**             | Labels the opening construct at the closing brace of long blocks, making nested code easier to follow.                                           |
 | **Formatting style customization**  | Controls array layout, parameter style, brace positions, spacing, and more via `phpThunder.formatting.*` settings.                               |
 | **Profile Current File**            | Captures a Xdebug cachegrind profile for the active PHP script in one command.                                                                    |
 | **Start Web Profiling**             | Starts a local PHP server with profiling enabled so you can profile real HTTP requests.                                                           |
@@ -54,6 +55,7 @@ Pro also adds **starred completion suggestions** — the strongest match is pre-
 | Accessor generation              |      | ✓                       |
 | Implement Missing Methods        |      | ✓                       |
 | New PHP Element                  |      | ✓                       |
+| Closing-brace hints              |      | ✓                       |
 | Profiling (CLI & web)            |      | ✓                       |
 
 ## Trial and activation
