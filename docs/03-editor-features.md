@@ -69,6 +69,11 @@ PhpThunder renders three kinds of inline annotations that never touch the file o
 | Return types | After an untyped function or method signature | `public function greet()`&nbsp;&nbsp;`: void` |
 | Closing braces (Pro) | After the `}` of a long block | `}`&nbsp;&nbsp;`function greet` |
 
+Return-type hints are free to *see* but inserting the inferred type is a Pro
+action: double-clicking the hint inserts `: void` in Pro, while in free mode it
+opens the license prompt instead. The hint itself stays visible and clickable
+either way, so the suggestion is never hidden behind a paywall.
+
 Closing-brace hints name the construct that opened the block, so a reader deep inside a long function can tell what they are looking at without scrolling up:
 
 ```php

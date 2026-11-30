@@ -61,6 +61,10 @@ Useful commands:
 
 ### Inlay hints
 
+Return-type hints stay **visible and clickable without a license**: the inferred
+type is shown inline and clicking the hint opens the license prompt that lets
+you buy one. Only the action that inserts the type into your source is Pro.
+
 Closing-brace hints annotate the `}` of a long block with the construct that opened it. They require a Pro license; the parameter-name and return-type hints are free.
 
 | Setting | Default | What it does |
