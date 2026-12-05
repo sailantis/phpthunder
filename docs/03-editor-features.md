@@ -32,6 +32,8 @@ PhpThunder also understands PHPDoc templates, array shapes, callable signatures,
 
 Hover over any symbol to see its type signature, return type, parameters, and PHPDoc — including documentation from Composer dependencies. No need to leave the current file.
 
+Property hovers state the declaration modifiers as a leading prefix (`private static Cache::$cache: array<string, string>`), so you can tell at a glance whether a property is static or an instance property and what its visibility is. That distinction decides which access syntax is correct: `self::$cache` / `Cls::$cache` for a static property, `$this->connection` for an instance property.
+
 Hover also reflects alias-expanded PHPDoc types and inferred callback parameter types, so higher-order code keeps the same type detail as direct member access.
 
 ![Hover documentation on a method](assets/screenshots/v2/hover.png)

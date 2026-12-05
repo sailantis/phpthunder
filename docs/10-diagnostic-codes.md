@@ -44,6 +44,7 @@ A match on a literal-valued subject such as `match($s)` with `$s` a `string` is 
 | `UndefinedFunction` | Function is not defined                               |
 | `UndefinedMethod`   | Method does not exist on the receiver                 |
 | `UndefinedProperty` | Property does not exist on the receiver               |
+| `StaticAccessToInstanceProperty` | `C::$prop` where `$prop` is declared only as an instance property (`Access to undeclared static property` at runtime) |
 | `UndefinedConstant` | Constant is not defined                               |
 | `NewOnBuiltinType`  | `new` used on a builtin type (`new int`, `new float`) |
 | `ReservedClassName` | Class name is a reserved word (case-insensitive)      |
@@ -175,6 +176,7 @@ may take them.
 | `ForeachVarReuse`           | Foreach value variable is reused in a nested loop       |
 | `Psr4ClassName`             | Class name does not match PSR-4 autoloading rules       |
 | `DynamicInclude`            | Dynamic include path cannot be resolved                 |
+| `InstanceAccessToStaticProperty` | `$obj->prop` where `$prop` is declared `static` (runtime notice; the access never touches the static value) |
 
 ## Duplicate definitions
 
