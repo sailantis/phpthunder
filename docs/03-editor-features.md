@@ -26,6 +26,12 @@ PhpThunder also understands PHPDoc templates, array shapes, callable signatures,
 
 > **Example:** Start typing `new Http` in a Laravel project and PhpThunder completes to `Illuminate\Http\Request`, adding the `use` statement at the top of the file if it's not already there.
 
+Call arguments complete to named-argument labels, so a callback or query-builder call does not have to be retyped from the signature popup:
+
+- At the start of any argument (`$builder->paginate(|`), the callee's parameter names are offered as `page:` and `pageSize:`.
+- Typing part of a name filters the list (`$builder->paginate(pageS|` → `pageSize:`); accepting it rewrites the typed prefix into `pageSize: `, so it is inserted correctly from the list and on double-click.
+- Parameters that already have a named argument in the same call are left out, and the labels stay in declaration order. Only PHP 8.0+ projects get these suggestions.
+
 ![Completion with auto-import](assets/screenshots/v2/completion.png)
 
 ### Hover
@@ -75,6 +81,11 @@ Return-type hints are free to _see_ but inserting the inferred type is a Pro
 action: double-clicking the hint inserts `: void` in Pro, while in free mode it
 opens the license prompt instead. The hint itself stays visible and clickable
 either way, so the suggestion is never hidden behind a paywall.
+
+Parameter-name hints are inserted the same way: double-clicking `pageSize:`
+turns `paginate(12)` into `paginate(pageSize: 12)`. Like return-type insertion,
+this is a Pro action — the hint is always visible, but in free mode clicking it
+opens the Pro prompt and leaves the source untouched.
 
 Closing-brace hints label each closing brace with its opening construct. In nested code, this makes it easier to see which block has ended without scrolling back to its start:
 
