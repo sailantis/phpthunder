@@ -23,6 +23,8 @@ Completion, hover, references, and renamed files can lag behind after a structur
 
 This is especially important after large refactors, Composer operations, or include-path changes. Most single-file edits are picked up automatically; reindex is for changes that affect the whole project graph.
 
+In a workspace with many folders, right-click the affected project in the Explorer and choose **Reindex This Project** instead. It rebuilds only that project and leaves the other projects' indexes and caches alone.
+
 ## Reset extension state
 
 Use this only when PhpThunder still behaves incorrectly after reindexing and normal configuration checks.

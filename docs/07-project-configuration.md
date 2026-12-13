@@ -243,7 +243,8 @@ These accept `preserve`, `force-braces`, or `force-alternative`:
 
 The commands you reach for most often after configuration changes:
 
-- `PhpThunder: Reindex Workspace` — rebuild the project index
+- `PhpThunder: Reindex Workspace` — rebuild the index of every project in the workspace
+- `PhpThunder: Reindex This Project` (Explorer context menu) — rebuild only the clicked project
 - `PhpThunder: Configure PHP Interpreters` — add or switch interpreters
 - `PhpThunder: Configure Composer` — update Composer resolution strategy
 - `PhpThunder: Configure Include Paths` — add extra source directories
