@@ -32,6 +32,8 @@ Call arguments complete to named-argument labels, so a callback or query-builder
 - Typing part of a name filters the list (`$builder->paginate(pageS|` → `pageSize:`); accepting it rewrites the typed prefix into `pageSize: `, so it is inserted correctly from the list and on double-click.
 - Parameters that already have a named argument in the same call are left out, and the labels stay in declaration order. Only PHP 8.0+ projects get these suggestions.
 
+Member completion follows PHP's own resolution rules for `::`, so `parent::`, `self::` and `Ancestor::` list the target's instance methods whenever the cursor sits in an instance context — `parent::ren|` completes `render()` even though `render()` is not static, because PHP resolves that call through `$this`. Instance methods are left out of `::` lists reached from a static method, a `static function`/`static fn`, a plain function, or a class that is neither the enclosing class nor one of its ancestors, where the call would be a fatal "Non-static method … cannot be called statically". Instance properties never appear in a `::` list: `Class::$prop` always reads the static property table.
+
 ![Completion with auto-import](assets/screenshots/v2/completion.png)
 
 ### Hover
