@@ -17,6 +17,7 @@ These are code PHP refuses to load, or that raises an `Error` as soon as the con
 | `AssignThis`          | Assigning to, destructuring into, iterating into, or unsetting `$this` |
 | `MemberOutsideClass`  | Property declared in an interface or an enum                           |
 | `ExtendFinal`         | Class extends a `final` class                                          |
+| `InvalidInheritance`  | Class extends an interface/trait/enum, or a non-interface is implemented |
 | `OverrideFinal`       | Method or constant overrides a `final` member                          |
 | `FinalPrivateMember`  | `final private const` (private constants cannot be final)              |
 | `InvalidMemberType`   | `void`/`never`/`callable`/`mixed` used illegally in a type position    |
